@@ -3,56 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ИИ-генератор КП для B2B</title>
+  <title>B2B Калькулятор КП и Смет</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <main class="container">
+  <main class="container no-print">
     <header class="header">
-      <h1>ИИ-генератор КП для B2B</h1>
-      <p class="subtitle">Превратите сырой запрос клиента в готовое коммерческое предложение</p>
+      <div class="badge-top">B2B Инструмент • Тенге + НДС 12% + PDF</div>
+      <h1>ИИ-калькулятор КП и сметы</h1>
+      <p class="subtitle">Вставьте сообщение клиента из WhatsApp — получите точный расчёт в ₸ и готовый фирменный бланк PDF</p>
     </header>
 
     <section class="card">
       <form id="kp-form" class="form">
-        <div class="field">
-          <label for="company-name">Название моей компании</label>
-          <input
-            id="company-name"
-            name="company_name"
-            type="text"
-            placeholder="Например: ТОО «Каспий Логистик»"
-            required
-          />
+        <div class="grid-2">
+          <div class="field">
+            <label for="company-name">Моя компания (Поставщик)</label>
+            <input id="company-name" name="company_name" type="text" placeholder="ТОО «Rigss LM»" required />
+          </div>
+          <div class="field">
+            <label for="company-bin">БИН (для бланка PDF)</label>
+            <input id="company-bin" name="company_bin" type="text" placeholder="Например: 210440015890" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="company-phone">Телефон / WhatsApp</label>
+            <input id="company-phone" name="company_phone" type="text" placeholder="+7 701 000 00 00" />
+          </div>
+          <div class="field">
+            <label for="company-city">Город</label>
+            <input id="company-city" name="company_city" type="text" value="г. Актау" />
+          </div>
         </div>
 
         <div class="field">
-          <label for="raw-request">Сырой запрос клиента</label>
+          <div class="label-row">
+            <label for="raw-request">Сырой запрос клиента</label>
+            <div class="chips">
+              <button type="button" class="chip" data-sample="Нужен в аренду вахтовый автобус 50 мест на Тенгиз на 2 месяца с водителем и перегоном из Актау">Автобус на Тенгиз</button>
+              <button type="button" class="chip" data-sample="Нужна перевозка 20 тонн трубы по маршруту Актау — Атырау, 2 фуры, безнал с НДС">2 фуры Актау — Атырау</button>
+            </div>
+          </div>
           <textarea
             id="raw-request"
             name="raw_request"
-            rows="4"
-            placeholder="Например: нужна перевозка 20 тонн по маршруту Актау — Атырау, 2 фуры, оплата с НДС"
+            rows="3"
+            placeholder="Например: Нужен в аренду автобус на Тенгиз на 2 месяца"
             required
           ></textarea>
         </div>
 
-        <div class="field">
-          <span class="label">Тон сообщения</span>
-          <div class="tone-group" role="radiogroup" aria-label="Тон сообщения">
+        <div class="controls-row">
+          <div class="tone-group" role="radiogroup" aria-label="Формат текста">
             <label class="tone-option">
               <input type="radio" name="tone" value="business" checked />
               <span>Деловой</span>
             </label>
             <label class="tone-option">
               <input type="radio" name="tone" value="whatsapp" />
-              <span>Короткий для WhatsApp</span>
+              <span>Для WhatsApp</span>
             </label>
           </div>
+
+          <label class="vat-toggle">
+            <input type="checkbox" id="include-vat" name="include_vat" checked />
+            <span>Начислять НДС 12%</span>
+          </label>
         </div>
 
         <button id="submit-btn" type="submit" class="btn-primary">
-          Сформировать КП
+          Рассчитать смету и сформировать КП
         </button>
       </form>
     </section>
@@ -60,16 +82,46 @@
     <section id="error-box" class="alert hidden" role="alert"></section>
 
     <section id="result-section" class="card hidden">
-      <div class="result-header">
-        <h2>Готовое КП</h2>
-        <button id="copy-btn" type="button" class="btn-secondary">
-          Скопировать текст
-        </button>
+      <div class="result-top">
+        <div>
+          <h2 id="quote-title">Коммерческое предложение</h2>
+          <div id="model-badge" class="model-badge"></div>
+        </div>
+        <div class="action-buttons">
+          <button id="pdf-btn" type="button" class="btn-pdf">Скачать КП в PDF (А4)</button>
+          <button id="copy-btn" type="button" class="btn-secondary">Скопировать для WhatsApp</button>
+        </div>
       </div>
-      <div id="model-badge" class="model-badge"></div>
-      <pre id="result-text" class="result-text"></pre>
+
+      <p class="hint">Любую ставку, количество или название ниже можно поправить вручную — НДС, итог, PDF и текст пересчитаются мгновенно:</p>
+
+      <div id="items-list" class="items-list"></div>
+
+      <button id="add-item-btn" type="button" class="btn-outline">+ Добавить позицию в смету</button>
+
+      <div class="totals-box">
+        <div class="total-row">
+          <span>Сумма без НДС:</span>
+          <strong id="subtotal-val">0 ₸</strong>
+        </div>
+        <div class="total-row" id="vat-row">
+          <span>НДС (12%):</span>
+          <strong id="vat-val">0 ₸</strong>
+        </div>
+        <div class="total-row grand-total">
+          <span>ИТОГО К ОПЛАТЕ:</span>
+          <strong id="total-val">0 ₸</strong>
+        </div>
+      </div>
+
+      <div class="preview-block">
+        <span class="label">Готовый текст сообщения (обновляется автоматически):</span>
+        <pre id="result-text" class="result-text"></pre>
+      </div>
     </section>
   </main>
+
+  <section id="print-sheet" class="print-sheet"></section>
 
   <script src="/static/app.js"></script>
 </body>

@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_ENV_PATH = BASE_DIR.parent / ".env"
+PRICE_LIST_PATH = BASE_DIR / "price_list.json"
 
 load_dotenv(dotenv_path=ROOT_ENV_PATH)
 
