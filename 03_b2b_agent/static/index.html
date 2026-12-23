@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B · Приём заявок</title><link rel="stylesheet" href="/static/styles.css"></head>
+<body><main><header><p class="eyebrow">Казахстан · B2B</p><h1>Агент продаж</h1><p>Логистика и аренда спецтехники</p></header>
+<section><h2>Диалог</h2><div class="actions">
+<button data-prompt="Рассчитайте аренду автобуса на Тенгиз на месяц">Расчёт автобуса на Тенгиз</button>
+<button data-prompt="Хочу оформить тестовую заявку на аренду автокрана на одну смену">Тестовая заявка</button>
+<button id="reset">Новый диалог</button></div>
+<div id="chat" aria-live="polite"></div>
+<form id="form"><label for="message">Сообщение</label><textarea id="message" required placeholder="Опишите вашу задачу"></textarea><button id="send">Отправить</button></form></section>
+<section><h2>Сохранённые заявки (SQLite)</h2><div id="leads" aria-live="polite"></div></section></main>
+<script src="/static/app.js" defer></script></body></html>
