@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудитор договоров</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+<h1>ИИ-аудитор договоров</h1>
+<p>Поиск условий и проверка рисков B2B-договоров</p>
+<section>
+<h2>1. Загрузите договор</h2>
+<input id="file" type="file" accept=".pdf,.docx,.txt">
+<button id="upload">Загрузить</button>
+<p id="status" role="status"></p>
+</section>
+<section>
+<h2>2. Проверка рисков</h2>
+<button id="audit" disabled>Экспресс-аудит рисков</button>
+<div id="risks"></div>
+</section>
+<section>
+<h2>3. Вопрос по договору</h2>
+<form id="ask-form">
+<label for="question">Ваш вопрос</label>
+<textarea id="question" required placeholder="Какой срок оплаты?"></textarea>
+<button id="ask" disabled>Найти ответ</button>
+</form>
+<div id="answer"></div>
+</section>
+<footer>Результаты носят информационный характер. Проверяйте условия с юристом.</footer>
+</main>
+</body>
+</html>
