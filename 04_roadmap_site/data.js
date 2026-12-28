@@ -14,8 +14,8 @@ window.ROADMAP_DATA = {
         variant: "primary"
       },
       {
-        label: "GitHub профиль",
-        url: "https://github.com/Danik-devops",
+        label: "GitHub репозиторий",
+        url: "https://github.com/Danik-devops/ai-projects-aktau",
         variant: "secondary"
       }
     ]
