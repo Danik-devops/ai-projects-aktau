@@ -20,7 +20,7 @@
 - **Архитектура:** модель автономно выбирает между 4 инструментами (`get_price_catalog`, `calculate_quote`, `save_lead`, `get_recent_leads`), считает НДС 12% кодом и фиксирует заявки в `SQLite`.
 
 ### 4. `04_roadmap_site` — Интерактивный Roadmap & Portfolio (`roadmap.1992ai.com`)
-Публичная инженерная карта компетенций и витрина модулей репозитория для размещения на `Cloudflare Pages`.
+Публичная инженерная карта компетенций и витрина модулей репозитория для размещения на `Cloudflare Pages`: https://roadmap.1992ai.com.
 - **Стек:** HTML5, CSS3 (Mobile-First), Vanilla JS (`localStorage`), Cloudflare Pages (`CI/CD`).
 
 ### 0. `00_setup_check` — Проверка окружения и токенизации

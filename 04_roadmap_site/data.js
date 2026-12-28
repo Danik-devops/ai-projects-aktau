@@ -95,7 +95,7 @@ window.ROADMAP_DATA = {
           id: "s3-cloudflare-dns",
           title: "Публикация на roadmap.1992ai.com через Cloudflare Pages",
           detail: "Настройка CNAME без затрагивания существующих MX-записей Google Workspace.",
-          done: false
+          done: true
         },
         {
           id: "s3-docker-agent",
