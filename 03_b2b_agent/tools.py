@@ -7,7 +7,7 @@ import db
 
 
 def catalog():
-    return json.loads(config.PRICE_LIST_PATH.read_text(encoding='utf-8-sig'))
+    return json.loads(config.get_price_list_path().read_text(encoding='utf-8-sig'))
 
 
 def stems(text):
