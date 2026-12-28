@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applied AI Engineer Roadmap &amp; Portfolio — 1992ai.com</title>
+  <meta name="description" content="Интерактивная дорожная карта и портфолио Applied AI Engineer &amp; B2B AI Integrator (Daniyar Iskakov, Aktau, Kazakhstan).">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand-badge">roadmap.1992ai.com</span>
+        <span class="location-tag" id="profile-location">Aktau, Kazakhstan</span>
+      </div>
+
+      <h1 class="hero-title" id="profile-name">Daniyar Iskakov</h1>
+      <p class="hero-role" id="profile-role">Applied AI Engineer &amp; B2B AI Integrator</p>
+      <p class="hero-subtitle">Applied AI Engineer Roadmap &amp; Portfolio</p>
+
+      <ul class="credentials-list" id="credentials-list" aria-label="Подтверждённая квалификация"></ul>
+
+      <nav class="hero-links" id="profile-links" aria-label="Внешние ссылки">
+        <a class="btn btn-primary" href="https://1992ai.com" target="_blank" rel="noopener noreferrer">Витрина 1992ai.com</a>
+        <a class="btn btn-secondary" href="https://github.com/Danik-devops" target="_blank" rel="noopener noreferrer">GitHub профиль</a>
+      </nav>
+    </header>
+
+    <section class="progress-card" aria-label="Общий прогресс">
+      <div class="progress-header">
+        <div>
+          <h2 class="section-label">Прогресс по задачам</h2>
+          <p class="progress-detail" id="progress-summary">0 из 0 задач выполнено</p>
+        </div>
+        <div class="progress-percent" id="progress-percent">0%</div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="stats-grid" aria-label="Счётчики этапов по статусам">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Этапов</span>
+        </div>
+        <div class="stat-item stat-done">
+          <span class="stat-value" id="stat-done">0</span>
+          <span class="stat-label">Готово</span>
+        </div>
+        <div class="stat-item stat-progress">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">В работе</span>
+        </div>
+        <div class="stat-item stat-planned">
+          <span class="stat-value" id="stat-planned">0</span>
+          <span class="stat-label">План</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Фильтры и управление">
+      <div class="filter-group" id="filter-group" role="group" aria-label="Фильтр этапов по статусу">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="filter-btn" type="button" data-filter="done" aria-pressed="false">Готово</button>
+        <button class="filter-btn" type="button" data-filter="in_progress" aria-pressed="false">В работе</button>
+        <button class="filter-btn" type="button" data-filter="planned" aria-pressed="false">План</button>
+      </div>
+
+      <button class="btn-reset" type="button" id="reset-btn">Сбросить локальные отметки</button>
+    </section>
+
+    <p class="status-note" id="status-note" role="status" aria-live="polite"></p>
+
+    <main id="roadmap-list" class="roadmap-list" aria-live="polite"></main>
+
+    <footer class="footer">
+      <p>Прогресс отметок сохраняется локально в вашем браузере (<code>localStorage</code>).</p>
+      <p class="footer-meta">1992ai.com · Cloudflare Pages · Pure HTML5 / CSS3 / Vanilla JS</p>
+    </footer>
+  </div>
+</body>
+</html>
